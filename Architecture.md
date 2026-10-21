@@ -56,6 +56,15 @@ RadioMac — нативное приложение на **Swift 6** (SwiftUI + A
 | `AlarmService` | расписание будильника, fade-in, уведомления, wake catch-up |
 | `DiagnosticsService` | opt-in локальный журнал и обнаружение аварийных завершений |
 | `LastFmService` | opt-in Last.fm OAuth, now-playing, scrobble, Keychain |
+| `AppRuntime` / `RadioIntents` | App Intents, Shortcuts и URL-команды к библиотеке/плееру |
+| `RadioBrowserService` | поиск Radio Browser, пагинация и модель станции |
+| `RadioBrowserView` | превью и добавление найденных станций без дублей |
+| `StationTransfer` | JSON/M3U/OPML, импорт и экспорт |
+| `StationTransferView` | файлы, drag-and-drop и режим добавления/замены |
+| `UpdateService` | Sparkle 2, проверка appcast и установка обновлений |
+| `MiniPlayerView` | поповер меню-бара: обложка, транспорт, громкость, станции |
+| `SharedPlaybackState` | общий JSON состояния для WidgetKit |
+| `RadioMacWidget` | виджет macOS 14+ и Control Center macOS 26+ |
 
 `AppEnvironment` собирает сервисы и UI-состояние (`MainViewModel`, `WindowRouter`).
 `MainViewModel` фильтрует список, хранит поиск, выделение, открытые листы и тосты.

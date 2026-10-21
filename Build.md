@@ -36,7 +36,7 @@ xcodebuild test -project RadioMac.xcodeproj -scheme RadioMac \
   -destination 'platform=macOS'
 ```
 
-24 логических тестов: парсер метаданных, каталог, миграция, хранилище, жанры, эквалайзер,
+35 логических тестов + 2 XCUITest: парсер метаданных, каталог, миграция, хранилище, жанры, эквалайзер,
 группы/порядок станций, информация о потоке, расписание будильника, диагностика и Last.fm.
 Тесты запускаются в host-приложении, поэтому окно и статус-итем создаются, но это
 не влияет на результат.
@@ -107,13 +107,12 @@ xcrun stapler staple dist/RadioMac-1.0.0.dmg
 
 После stapling пересчитайте `SHA256SUMS.txt`: файл изменился.
 
-### App Groups
+### Виджет и App Groups
 
-Виджет (RM-19) и iCloud (RM-18) используют `com.apple.security.application-groups`.
-Это entitlement требует provisioning profile с App Groups: ad-hoc подпись падает с
-`"RadioMac" requires a provisioning profile`. Для локальной проверки нужен Apple
-Development team, для релиза — Developer ID с профилем, где зарегистрирован
-`group.com.fso13.radioMac`.
+Виджет RM-19 не использует App Group: app и extension читают
+`/Users/Shared/RadioMac/nowplaying.json` через sandbox temporary-exception, поэтому
+ad-hoc сборка работает без Developer team. iCloud (RM-18) по-прежнему требует
+`com.apple.security.application-groups` и provisioning profile.
 
 ## Локальный лаунчер
 
@@ -127,6 +126,7 @@ Development team, для релиза — Developer ID с профилем, гд
   в ограниченной среде; собирайте через Xcode или `xcodebuild`.
 - Внешние аудиобиблиотеки не нужны: используются системные AVFoundation,
   MediaToolbox и AudioToolbox.
+- Sparkle 2 подключается как Swift Package; Xcode разрешает пакет при сборке.
 - Если Xcode просит команду разработчика, проверьте **Settings → Accounts** и
   **Signing & Capabilities**. Для локальной сборки достаточно ad-hoc подписи.
 

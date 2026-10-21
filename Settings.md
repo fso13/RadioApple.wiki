@@ -37,7 +37,7 @@
 - кодек, битрейт, частоту, число каналов и размер буфера;
 - сервер потока.
 
-![Поток](https://raw.githubusercontent.com/fso13/RadioApple/main/site/assets/screenshots/stream-info.jpg)
+![Поток](images/stream-info.jpg)
 
 **«Обновить»** перечитывает параметры у BASS, **«Скопировать диагностику»** кладёт в буфер
 обмена текстовый отчёт: версия RadioMac и macOS, станция, URL, кодек, битрейт, состояние
